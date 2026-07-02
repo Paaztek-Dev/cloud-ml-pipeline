@@ -1,0 +1,33 @@
+name: ML Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install des dependances
+        run: pip install -r requirements.txt
+
+      - name: Execution de la pipeline (train, test, evaluate, validate, deploy)
+        run: python run_pipeline.py
+
+      - name: Sauvegarder le modele en artefact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: model
+          path: production/model.joblib
