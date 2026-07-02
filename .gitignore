@@ -1,0 +1,12 @@
+REPONSES.md
+
+# Environnement virtuel
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs et artefacts generes par la pipeline
+pipeline.log
+notifications.log

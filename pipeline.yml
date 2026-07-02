@@ -1,0 +1,28 @@
+name: ml-pipeline
+threshold: 0.90
+
+steps:
+  - name: install
+    type: command
+    run: pip install -r requirements.txt
+
+  - name: train
+    type: command
+    run: python train.py
+
+  - name: test
+    type: command
+    run: python test_model.py
+
+  - name: evaluate
+    type: command
+    run: python evaluate.py
+
+  - name: validate
+    type: validate
+    report: reports/report.txt
+
+  - name: deploy
+    type: deploy
+    model: model.joblib
+    target: production/
